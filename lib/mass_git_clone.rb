@@ -19,11 +19,8 @@ def run(*args)
 end
 
 def prefixed_puts(str)
-  prefix = "[reset-all-repos]"
-  if n = Parallel.worker_number
-    prefix += "[t#{n}]"
-  end
-  print "#{prefix} #{str}\n"
+  n = Parallel.worker_number
+  print "#{"[t#{n}] " if n}#{str}\n"
 end
 
 # Clone or update a repo with the given URL
